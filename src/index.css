@@ -1,0 +1,750 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --ketav-forest: #093626;
+    --ketav-forest-dark: #06271b;
+    --ketav-forest-mid: #124834;
+    --ketav-lime: #84cc16;
+    --ketav-lime-bright: #a3e635;
+    --ketav-linen: #f4f1ea;
+    --ketav-paper: #faf7f0;
+    --ketav-paper-warm: #f7f3e8;
+    --ketav-sage: #e4ede6;
+    --ketav-ink: #112a20;
+  }
+
+  .dark {
+    --ketav-linen: #0b1512;
+    --ketav-paper: #11201b;
+    --ketav-paper-warm: #152620;
+    --ketav-sage: #172e26;
+    --ketav-ink: #eaf3ee;
+  }
+
+  html,
+  body {
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+    background-color: var(--ketav-linen);
+    color: var(--ketav-ink);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  /* Prevent iPadOS/iOS Safari from auto-zooming the page when focusing small text inputs */
+  @media (pointer: coarse) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+    textarea,
+    select {
+      font-size: max(16px, 1rem);
+    }
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+}
+
+.font-hand-he {
+  font-family: 'Playpen Sans Hebrew', 'Heebo', cursive, sans-serif;
+}
+
+.font-hand-en {
+  font-family: 'Caveat', 'Playpen Sans Hebrew', cursive;
+}
+
+.font-math {
+  font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Authentic lined digital notebook paper */
+.bg-lined-paper {
+  background-color: #fbf8f1;
+  background-image:
+    linear-gradient(to left, transparent 44px, rgba(224, 130, 118, 0.28) 44px, rgba(224, 130, 118, 0.28) 45.5px, transparent 45.5px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 35px,
+      rgba(176, 165, 145, 0.28) 35px,
+      rgba(176, 165, 145, 0.28) 36px
+    );
+  background-position: 0 18px;
+}
+
+.bg-lined-paper-tight {
+  background-color: #fbf8f1;
+  background-image:
+    linear-gradient(to left, transparent 36px, rgba(224, 130, 118, 0.25) 36px, rgba(224, 130, 118, 0.25) 37px, transparent 37px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 29px,
+      rgba(176, 165, 145, 0.26) 29px,
+      rgba(176, 165, 145, 0.26) 30px
+    );
+  background-position: 0 12px;
+}
+
+.bg-grid-paper {
+  background-color: #fbf8f1;
+  background-image:
+    linear-gradient(to right, rgba(176, 165, 145, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(176, 165, 145, 0.2) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-blank-paper {
+  background-color: #fbf8f1;
+}
+
+/* Tactile book/notebook cover texture */
+.bg-notebook-cover {
+  background-color: #f4efe4;
+  background-image:
+    radial-gradient(rgba(17, 42, 32, 0.03) 1px, transparent 0),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(232, 224, 208, 0.45) 100%);
+  background-size: 14px 14px, 100% 100%;
+}
+
+.dark .bg-notebook-cover {
+  background-color: #13241e;
+  background-image:
+    radial-gradient(rgba(163, 230, 53, 0.05) 1px, transparent 0),
+    linear-gradient(135deg, rgba(24, 46, 38, 0.72) 0%, rgba(13, 27, 22, 0.85) 100%);
+  background-size: 14px 14px, 100% 100%;
+}
+
+/* Soft desk surface gradient matching the screens */
+.bg-ketav-desk {
+  background: radial-gradient(circle at 20% 20%, #f9f7f2 0%, #efebe0 100%);
+}
+
+.dark .bg-ketav-desk {
+  background: radial-gradient(circle at 20% 20%, #101f1a 0%, #09120f 100%);
+}
+
+.bg-ketav-page {
+  background-color: #f8f9f4;
+}
+
+.dark .bg-ketav-page {
+  background-color: #0b1512;
+}
+
+/* Studio Frosted Liquid Glass for Ink Orbit Floating Rail & Capsules */
+.ketav-glass-pill {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(250, 248, 243, 0.56) 54%,
+    rgba(241, 246, 236, 0.64) 100%
+  );
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 20px 48px -12px rgba(9, 54, 38, 0.16),
+    0 4px 16px -2px rgba(9, 54, 38, 0.06),
+    0 0 0 1px rgba(9, 54, 38, 0.07),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 2px rgba(9, 54, 38, 0.04);
+}
+
+.dark .ketav-glass-pill {
+  background: linear-gradient(
+    165deg,
+    rgba(19, 36, 30, 0.86) 0%,
+    rgba(14, 28, 23, 0.78) 54%,
+    rgba(17, 34, 27, 0.84) 100%
+  );
+  border: 1px solid rgba(163, 230, 53, 0.18);
+  box-shadow:
+    0 20px 48px -12px rgba(0, 0, 0, 0.52),
+    0 4px 16px -2px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Recognition highlight box with corner handles */
+.recognition-box {
+  border: 1.5px solid #65a30d;
+  background-color: rgba(163, 230, 53, 0.1);
+  position: relative;
+}
+
+/* Custom range slider for refraction simulation */
+input[type="range"].ketav-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: #d5dfd7;
+  outline: none;
+}
+
+input[type="range"].ketav-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #84cc16;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(9, 54, 38, 0.3);
+  cursor: pointer;
+}
+
+input[type="range"].ketav-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #84cc16;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(9, 54, 38, 0.3);
+  cursor: pointer;
+}
+
+.dark input[type="range"].ketav-slider {
+  background: #233b32;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(9, 54, 38, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(9, 54, 38, 0.28);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(163, 230, 53, 0.22);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(163, 230, 53, 0.36);
+}
+
+/* iPad (Apple Pencil), Samsung Galaxy (S Pen) & Desktop ink surface ergonomics */
+.ketav-ink-surface,
+.ketav-ink-draw {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: contain;
+}
+
+.ketav-ink-pen-only {
+  touch-action: pan-x pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.safe-top-offset {
+  top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-bottom-offset {
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.ketav-tactile {
+  transition: transform 110ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 140ms ease, color 140ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ketav-tactile:active {
+  transform: scale(0.95);
+}
+
+@keyframes inkFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-3px) scale(1.015); }
+}
+
+@keyframes inkSparklePulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.92; }
+  50% { transform: scale(1.22) rotate(18deg); opacity: 1; }
+}
+
+@keyframes inkListenLean {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-4deg); }
+}
+
+@keyframes inkWriteNib {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  25% { transform: translate(-2px, 1px) rotate(-3deg); }
+  75% { transform: translate(2px, -1px) rotate(3deg); }
+}
+
+.ink-anim-idle {
+  animation: inkFloat 3.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.ink-anim-listen {
+  animation: inkListenLean 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.ink-anim-write {
+  animation: inkWriteNib 0.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.ink-sparkle-active {
+  transform-origin: center;
+  animation: inkSparklePulse 1.3s ease-in-out infinite;
+}
+
+@keyframes inkHeroBounce {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  35% { transform: translateY(-9px) scale(1.04); }
+  65% { transform: translateY(2px) scale(0.98); }
+}
+
+@keyframes inkScanSweep {
+  0% { transform: translateX(-110%); opacity: 0; }
+  12% { opacity: 0.95; }
+  88% { opacity: 0.95; }
+  100% { transform: translateX(115%); opacity: 0; }
+}
+
+.ink-hero-bounce {
+  animation: inkHeroBounce 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+.ink-scan-beam {
+  animation: inkScanSweep 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Living Ink Companion Choreography (compositor-only transform & opacity) */
+@keyframes inkLivingArrive {
+  0% { transform: translateY(14px) scale(0.92); opacity: 0; }
+  65% { transform: translateY(-4px) scale(1.03); opacity: 1; }
+  100% { transform: translateY(0px) scale(1); opacity: 1; }
+}
+
+@keyframes inkHandWave {
+  0%, 100% { transform: rotate(0deg) translateY(0px); }
+  20% { transform: rotate(-22deg) translateY(-2px); }
+  40% { transform: rotate(14deg) translateY(0px); }
+  60% { transform: rotate(-18deg) translateY(-2px); }
+  80% { transform: rotate(10deg) translateY(0px); }
+}
+
+@keyframes inkNaturalBlink {
+  0%, 44%, 49%, 94%, 100% { transform: scaleY(1); }
+  46.5%, 96.5% { transform: scaleY(0.1); }
+}
+
+@keyframes inkExplorePeekStart {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  45% { transform: translate(4px, -3px) rotate(5deg); }
+  75% { transform: translate(2px, 1px) rotate(2deg); }
+}
+
+@keyframes inkExplorePeekEnd {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  45% { transform: translate(-4px, -3px) rotate(-5deg); }
+  75% { transform: translate(-2px, 1px) rotate(-2deg); }
+}
+
+@keyframes inkPencilTrace {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  25% { transform: translate(-4px, 2px) rotate(-10deg); }
+  50% { transform: translate(2px, -1px) rotate(8deg); }
+  75% { transform: translate(-3px, 1px) rotate(-6deg); }
+}
+
+@keyframes inkCelebrateJump {
+  0% { transform: translateY(0px) scale(1, 1); }
+  18% { transform: translateY(3px) scale(1.06, 0.93); }
+  45% { transform: translateY(-14px) scale(0.97, 1.05); }
+  68% { transform: translateY(2px) scale(1.04, 0.96); }
+  84% { transform: translateY(-5px) scale(1.01, 1.01); }
+  100% { transform: translateY(0px) scale(1, 1); }
+}
+
+@keyframes inkCelebrateBurst {
+  0% { transform: scale(0.55) rotate(-12deg); opacity: 0; }
+  35% { transform: scale(1.18) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1.32) rotate(18deg); opacity: 0; }
+}
+
+@keyframes inkUnderstandingNod {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+  14% { transform: translateY(3px) rotate(3deg) scale(1.03, 0.96); }
+  28% { transform: translateY(-1px) rotate(-1deg) scale(0.99, 1.01); }
+  42% { transform: translateY(3.2px) rotate(3deg) scale(1.03, 0.96); }
+  58% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+}
+
+@keyframes inkBubblePop {
+  0% { transform: translateY(4px) scale(0.94); opacity: 0; }
+  100% { transform: translateY(0px) scale(1); opacity: 1; }
+}
+
+.ink-anim-arrive {
+  animation: inkLivingArrive 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ink-anim-hand-wave {
+  transform-origin: 18px 40px;
+  animation: inkHandWave 1.45s ease-in-out infinite;
+}
+
+.ink-anim-blink {
+  transform-origin: 32px 38px;
+  animation: inkNaturalBlink 4.6s ease-in-out infinite;
+}
+
+.ink-anim-explore-start {
+  animation: inkExplorePeekStart 3.1s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.ink-anim-explore-end {
+  animation: inkExplorePeekEnd 3.1s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.ink-anim-pencil-trace {
+  transform-origin: 44px 44px;
+  animation: inkPencilTrace 1.25s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.ink-anim-celebrate {
+  animation: inkCelebrateJump 0.95s cubic-bezier(0.16, 1, 0.3, 1) 2;
+}
+
+.ink-anim-nod {
+  transform-origin: 50% 80%;
+  animation: inkUnderstandingNod 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.ink-anim-burst {
+  transform-origin: center;
+  animation: inkCelebrateBurst 1.1s ease-out infinite;
+}
+
+.ink-anim-bubble {
+  animation: inkBubblePop 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes inkGestureGlideIn {
+  0% {
+    transform: translate3d(var(--ink-from-x, -36px), var(--ink-from-y, 44px), 0) scale(0.82);
+    opacity: 0;
+  }
+  68% {
+    transform: translate3d(0, -3px, 0) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes inkGestureRingPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.35;
+  }
+  55% {
+    transform: scale(1.015);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes inkDraftLineReveal {
+  0% {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.ink-gesture-glide {
+  animation: inkGestureGlideIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ink-gesture-ring {
+  animation: inkGestureRingPulse 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ink-draft-reveal {
+  animation: inkDraftLineReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes inkTutorialPopIn {
+  0% {
+    transform: translateY(-8px) scale(0.97);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes inkLassoTraceDash {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ink-tutorial-pop {
+  animation: inkTutorialPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ink-lasso-trace {
+  animation: inkLassoTraceDash 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fbf8f1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .a4-print-scroll,
+  .a4-print-frame {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .a4-print-sheet {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    overflow: hidden !important;
+    page-break-after: avoid;
+  }
+
+  .a4-print-multipage {
+    display: block !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .a4-print-page-item {
+    display: block !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .a4-print-page-item:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
+
+@keyframes ketavGhostPenStroke {
+  0% {
+    stroke-dashoffset: 102;
+    opacity: 0.25;
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ketavGhostPrintFade {
+  0% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ketav-ghost-pen-stroke {
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  animation-name: ketavGhostPenStroke;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+
+/* Living Liquid Ink 2.0 Choreography */
+@keyframes inkLiquidBreathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  35% {
+    transform: translateY(-3.2px) scale(0.985, 1.022);
+  }
+  70% {
+    transform: translateY(-1px) scale(1.015, 0.99);
+  }
+}
+
+@keyframes inkOrganicDoubleBlink {
+  0%, 38%, 42%, 45%, 88%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  40%, 43.5%, 90% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes inkDropletOrbit {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  50% {
+    transform: translate(1.5px, -3.5px) rotate(6deg);
+  }
+}
+
+@keyframes inkVoiceRipple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+}
+
+@keyframes inkCalligraphyWave {
+  0%, 100% {
+    stroke-dasharray: 44;
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+  50% {
+    stroke-dasharray: 44;
+    stroke-dashoffset: 18;
+    opacity: 1;
+  }
+}
+
+@keyframes inkSleepZzz {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 0.95;
+  }
+}
+
+.ink-anim-liquid-breathe {
+  transform-origin: 50% 80%;
+  animation: inkLiquidBreathe 4.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.ink-anim-double-blink {
+  transform-origin: 36px 42px;
+  animation: inkOrganicDoubleBlink 5.8s ease-in-out infinite;
+}
+
+.ink-anim-droplet-orbit {
+  transform-origin: 36px 38px;
+  animation: inkDropletOrbit 3.4s ease-in-out infinite;
+}
+
+.ink-anim-voice-ripple {
+  transform-origin: 36px 41px;
+  animation: inkVoiceRipple 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.ink-anim-calligraphy-wave {
+  animation: inkCalligraphyWave 1.6s ease-in-out infinite;
+}
+
+.ink-anim-sleep-zzz {
+  animation: inkSleepZzz 2.8s ease-in-out infinite;
+}

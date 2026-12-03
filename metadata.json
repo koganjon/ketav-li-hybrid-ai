@@ -1,0 +1,6 @@
+{
+  "name": "כתב-לי | Ketav-Li",
+  "description": "ה-AI שחושב איתך. וכותב כמוך. — מחברת דיגיטלית חכמה בעברית המשלבת כתב יד אישי, המרת מסמכים ושותף למידה מבוסס בינה מלאכותית.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

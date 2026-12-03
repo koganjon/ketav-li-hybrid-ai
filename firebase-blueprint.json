@@ -1,0 +1,495 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Private user workspace metadata, preferences, active course, converted document, and practice progress.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "activeCourseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "profile": {
+          "type": "object"
+        },
+        "documentContent": {
+          "type": "object"
+        },
+        "solvedQuestionIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "activeCourseId",
+        "profile",
+        "documentContent",
+        "solvedQuestionIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HandwritingDna": {
+      "title": "HandwritingDna",
+      "description": "User's 3-layer personal handwriting DNA (glyphs, pairs, words, styleDNA, spacingMetrics).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "glyphs": {
+          "type": "object"
+        },
+        "pairUnits": {
+          "type": "object"
+        },
+        "wordUnits": {
+          "type": "object"
+        },
+        "formulaUnits": {
+          "type": "object"
+        },
+        "styleDNA": {
+          "type": "object"
+        },
+        "spacingMetrics": {
+          "type": "object"
+        },
+        "overallKnowledge": {
+          "type": "number"
+        },
+        "fidelityScore": {
+          "type": "number"
+        },
+        "learnedCount": {
+          "type": "number"
+        },
+        "totalTrackedCount": {
+          "type": "number"
+        },
+        "wordCount": {
+          "type": "number"
+        },
+        "referencePagesCount": {
+          "type": "number"
+        },
+        "taughtReferenceCharsCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "glyphs",
+        "pairUnits",
+        "wordUnits",
+        "styleDNA",
+        "spacingMetrics",
+        "overallKnowledge",
+        "fidelityScore",
+        "learnedCount",
+        "totalTrackedCount",
+        "wordCount",
+        "referencePagesCount",
+        "taughtReferenceCharsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CourseNotebook": {
+      "title": "CourseNotebook",
+      "description": "A user's course notebook with slides, transcripts, pages, and ink strokes.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "semester": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "spineColor": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "lastOpenedLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "noteCount": {
+          "type": "number"
+        },
+        "coverType": {
+          "type": "string",
+          "enum": ["ml", "os", "opto", "prob", "custom"]
+        },
+        "lastLectureTitle": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "progressPct": {
+          "type": "number"
+        },
+        "currentPage": {
+          "type": "number"
+        },
+        "totalPages": {
+          "type": "number"
+        },
+        "audioDuration": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "slideTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "slideBullets": {
+          "type": "array"
+        },
+        "transcriptSnippet": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "handwrittenTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "handwrittenBullets": {
+          "type": "array"
+        },
+        "featuredFormula": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "afterFormulaBullets": {
+          "type": "array"
+        },
+        "hasRefractionSim": {
+          "type": "boolean"
+        },
+        "activePageIndex": {
+          "type": "number"
+        },
+        "activeNotebookId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "pages": {
+          "type": "array"
+        },
+        "notebooks": {
+          "type": "array"
+        },
+        "materials": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "subtitle",
+        "noteCount",
+        "coverType",
+        "lastLectureTitle",
+        "progressPct",
+        "currentPage",
+        "totalPages",
+        "audioDuration",
+        "slideTitle",
+        "slideBullets",
+        "transcriptSnippet",
+        "handwrittenTitle",
+        "handwrittenBullets",
+        "featuredFormula",
+        "afterFormulaBullets",
+        "hasRefractionSim",
+        "activePageIndex",
+        "pages",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EncryptedAgentVault": {
+      "title": "EncryptedAgentVault",
+      "description": "Zero-Knowledge client-side encrypted AES-256-GCM vault holding the user's personal agent memory and study mastery.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "version": {
+          "type": "number"
+        },
+        "alg": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "kdf": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "iterations": {
+          "type": "number"
+        },
+        "saltB64": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "ivB64": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "ciphertextB64": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 200000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "version",
+        "alg",
+        "kdf",
+        "iterations",
+        "saltB64",
+        "ivB64",
+        "ciphertextB64",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CoursePageDoc": {
+      "title": "CoursePageDoc",
+      "description": "Individual notebook page storing heavy ink strokes, cleaned shapes, formulas, and notes independently from parent course metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "bullets": {
+          "type": "array"
+        },
+        "formula": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "afterBullets": {
+          "type": "array"
+        },
+        "insertedNotes": {
+          "type": "array"
+        },
+        "blocks": {
+          "type": "array"
+        },
+        "strokes": {
+          "type": "array"
+        },
+        "cleanedShapes": {
+          "type": "array"
+        },
+        "objects": {
+          "type": "array"
+        },
+        "hasSimulation": {
+          "type": "boolean"
+        },
+        "isBlankReady": {
+          "type": "boolean"
+        },
+        "paperStyle": {
+          "type": "string",
+          "enum": ["lined", "grid", "dotted", "cornell", "millimeter", "blank"]
+        },
+        "paperSettings": {
+          "type": "object"
+        },
+        "cornellCue": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "cornellSummary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "pdfBackgroundDataUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "pdfSourceTitle": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "pdfPageNumber": {
+          "type": "number"
+        },
+        "pdfExtractedText": {
+          "type": "string",
+          "maxLength": 3500
+        },
+        "recognizedInkText": {
+          "type": "string",
+          "maxLength": 3500
+        },
+        "audioRecordings": {
+          "type": "array"
+        },
+        "pageUpdatedAt": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "courseId",
+        "title",
+        "bullets",
+        "formula",
+        "afterBullets",
+        "insertedNotes",
+        "strokes",
+        "cleanedShapes",
+        "hasSimulation",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserWorkspace"
+      },
+      "description": "Private root workspace metadata for an authenticated user."
+    },
+    "/users/{userId}/dna/{dnaDocId}": {
+      "schema": {
+        "$ref": "#/entities/HandwritingDna"
+      },
+      "description": "Synchronized 3-layer handwriting DNA store owned by userId."
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": {
+        "$ref": "#/entities/CourseNotebook"
+      },
+      "description": "Individual digital course notebooks metadata, structure, and legacy fallback pages owned by userId."
+    },
+    "/users/{userId}/courses/{courseId}/pages/{pageId}": {
+      "schema": {
+        "$ref": "#/entities/CoursePageDoc"
+      },
+      "description": "Scaled notebook page ink strokes, cleaned shapes, formulas, and notes owned by userId under courseId."
+    },
+    "/users/{userId}/vault/{vaultId}": {
+      "schema": {
+        "$ref": "#/entities/EncryptedAgentVault"
+      },
+      "description": "Zero-Knowledge client-encrypted personal agent memory and study mastery vault owned by userId."
+    }
+  }
+}

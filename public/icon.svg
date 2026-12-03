@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="ketavTileBg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B422E" />
+      <stop offset="100%" stop-color="#06271B" />
+    </linearGradient>
+    <linearGradient id="ketavLimeRibbon" x1="110" y1="390" x2="380" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A3E635" />
+      <stop offset="55%" stop-color="#BEF264" />
+      <stop offset="100%" stop-color="#84CC16" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#ketavTileBg)" />
+  <rect x="16" y="16" width="480" height="480" rx="102" stroke="#185C43" stroke-opacity="0.45" stroke-width="4" />
+
+  <!-- Intertwined Ketav-Li calligraphic signature mark -->
+  <g transform="translate(56, 72) scale(4.0)">
+    <!-- Main lime ribbon swoop forming upper-right loop -->
+    <path
+      d="M16 70C27 49 44 21 63 18C77 16 83 32 70 46C58 58 46 60 58 67"
+      stroke="url(#ketavLimeRibbon)"
+      stroke-width="10.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Continuous white cursive stroke forming tall stem and right loop -->
+    <path
+      d="M42 12C32 30 27 50 31 63C35 76 50 67 62 55C74 44 90 48 89 63C88 76 70 78 58 67"
+      stroke="#FAF8F2"
+      stroke-width="10.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>

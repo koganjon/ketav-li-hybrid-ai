@@ -1,0 +1,22 @@
+# Cloud-Agnostic local/cloud GPU orchestration template for INK-LM vLLM server.
+# Exposes a standard OpenAI-compatible /v1/chat/completions endpoint with prefix caching.
+services:
+  ink-lm-vllm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${INK_LM_PORT:-8000}:8000"
+    environment:
+      - INK_LM_MODEL=${INK_LM_MODEL:-Qwen/Qwen3-14B}
+      - INK_LM_QUANTIZATION=${INK_LM_QUANTIZATION:-fp8}
+      - INK_LM_MAX_MODEL_LEN=${INK_LM_MAX_MODEL_LEN:-16384}
+      - HUGGING_FACE_HUB_TOKEN=${HUGGING_FACE_HUB_TOKEN:-}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

@@ -1,0 +1,439 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidStringList(arr, maxItems) {
+      return arr is list && arr.size() <= maxItems && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function isValidMapList(arr, maxItems) {
+      return arr is list && arr.size() <= maxItems && (arr.size() == 0 || arr[0] is map);
+    }
+
+    function isValidUserWorkspace(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'displayName', 'activeCourseId', 'profile',
+          'documentContent', 'solvedQuestionIds', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'displayName', 'activeCourseId', 'profile',
+          'documentContent', 'solvedQuestionIds', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidBoundedString(data.displayName, 0, 120)
+        && isValidId(data.activeCourseId)
+        && data.profile is map
+        && data.documentContent is map
+        && isValidStringList(data.solvedQuestionIds, 200)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHandwritingDna(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'glyphs', 'pairUnits', 'wordUnits', 'styleDNA', 'spacingMetrics',
+          'overallKnowledge', 'fidelityScore', 'learnedCount', 'totalTrackedCount',
+          'wordCount', 'referencePagesCount', 'taughtReferenceCharsCount',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'glyphs', 'pairUnits', 'wordUnits', 'formulaUnits', 'styleDNA', 'spacingMetrics',
+          'overallKnowledge', 'fidelityScore', 'learnedCount', 'totalTrackedCount',
+          'wordCount', 'referencePagesCount', 'taughtReferenceCharsCount',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.glyphs is map
+        && data.pairUnits is map
+        && data.wordUnits is map
+        && (!('formulaUnits' in data) || data.formulaUnits is map)
+        && data.styleDNA is map
+        && data.spacingMetrics is map
+        && data.overallKnowledge is number
+        && data.fidelityScore is number
+        && data.learnedCount is number
+        && data.totalTrackedCount is number
+        && data.wordCount is number
+        && data.referencePagesCount is number
+        && data.taughtReferenceCharsCount is number
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCourseNotebook(data, userId, courseId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'title', 'subtitle', 'noteCount', 'coverType',
+          'lastLectureTitle', 'progressPct', 'currentPage', 'totalPages',
+          'audioDuration', 'slideTitle', 'slideBullets', 'transcriptSnippet',
+          'handwrittenTitle', 'handwrittenBullets', 'featuredFormula',
+          'afterFormulaBullets', 'hasRefractionSim', 'activePageIndex', 'pages',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'title', 'subtitle', 'code', 'semester', 'spineColor',
+          'lastOpenedLabel', 'noteCount', 'coverType', 'lastLectureTitle',
+          'progressPct', 'currentPage', 'totalPages', 'audioDuration', 'slideTitle',
+          'slideBullets', 'transcriptSnippet', 'handwrittenTitle', 'handwrittenBullets',
+          'featuredFormula', 'afterFormulaBullets', 'hasRefractionSim',
+          'activePageIndex', 'activeNotebookId', 'pages', 'notebooks', 'materials',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id == courseId
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidBoundedString(data.title, 1, 160)
+        && isValidBoundedString(data.subtitle, 0, 240)
+        && (!('code' in data) || isValidBoundedString(data.code, 0, 40))
+        && (!('semester' in data) || isValidBoundedString(data.semester, 0, 40))
+        && (!('spineColor' in data) || isValidBoundedString(data.spineColor, 0, 24))
+        && (!('lastOpenedLabel' in data) || isValidBoundedString(data.lastOpenedLabel, 0, 60))
+        && data.noteCount is number
+        && data.coverType in ['ml', 'os', 'opto', 'prob', 'custom']
+        && isValidBoundedString(data.lastLectureTitle, 0, 240)
+        && data.progressPct is number
+        && data.currentPage is number
+        && data.totalPages is number
+        && isValidBoundedString(data.audioDuration, 0, 32)
+        && isValidBoundedString(data.slideTitle, 0, 200)
+        && isValidStringList(data.slideBullets, 50)
+        && isValidBoundedString(data.transcriptSnippet, 0, 12000)
+        && isValidBoundedString(data.handwrittenTitle, 0, 200)
+        && isValidStringList(data.handwrittenBullets, 50)
+        && isValidBoundedString(data.featuredFormula, 0, 500)
+        && isValidStringList(data.afterFormulaBullets, 50)
+        && data.hasRefractionSim is bool
+        && data.activePageIndex is number
+        && (!('activeNotebookId' in data) || isValidId(data.activeNotebookId))
+        && isValidMapList(data.pages, 60)
+        && (!('notebooks' in data) || isValidMapList(data.notebooks, 20))
+        && (!('materials' in data) || isValidMapList(data.materials, 30))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCoursePageDoc(data, userId, courseId, pageId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'courseId', 'title', 'bullets', 'formula',
+          'afterBullets', 'insertedNotes', 'strokes', 'cleanedShapes',
+          'hasSimulation', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'courseId', 'title', 'bullets', 'formula',
+          'afterBullets', 'insertedNotes', 'blocks', 'strokes', 'cleanedShapes', 'objects',
+          'hasSimulation', 'isBlankReady', 'paperStyle', 'paperSettings',
+          'visualTheme', 'visualIntensity',
+          'cornellCue', 'cornellSummary',
+          'pdfBackgroundDataUrl', 'pdfSourceTitle', 'pdfPageNumber', 'pdfExtractedText',
+          'recognizedInkText', 'audioRecordings',
+          'strokeChunkCount', 'totalStrokeCount',
+          'pageUpdatedAt', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id == pageId
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.courseId)
+        && data.courseId == courseId
+        && isValidBoundedString(data.title, 0, 180)
+        && isValidStringList(data.bullets, 40)
+        && isValidBoundedString(data.formula, 0, 500)
+        && isValidStringList(data.afterBullets, 40)
+        && isValidStringList(data.insertedNotes, 60)
+        && (!('blocks' in data) || isValidMapList(data.blocks, 80))
+        && isValidMapList(data.strokes, 450)
+        && isValidMapList(data.cleanedShapes, 120)
+        && (!('objects' in data) || isValidMapList(data.objects, 120))
+        && data.hasSimulation is bool
+        && (!('isBlankReady' in data) || data.isBlankReady is bool)
+        && (!('paperStyle' in data) || data.paperStyle in ['lined', 'grid', 'dotted', 'cornell', 'millimeter', 'blank'])
+        && (!('paperSettings' in data) || data.paperSettings is map)
+        && (!('visualTheme' in data) || data.visualTheme in ['warm-editorial', 'pastel-calm', 'classic-ink'])
+        && (!('visualIntensity' in data) || data.visualIntensity in ['minimal', 'balanced', 'rich'])
+        && (!('cornellCue' in data) || isValidBoundedString(data.cornellCue, 0, 2000))
+        && (!('cornellSummary' in data) || isValidBoundedString(data.cornellSummary, 0, 2000))
+        && (!('pdfBackgroundDataUrl' in data) || isValidBoundedString(data.pdfBackgroundDataUrl, 0, 450000))
+        && (!('pdfSourceTitle' in data) || isValidBoundedString(data.pdfSourceTitle, 0, 180))
+        && (!('pdfPageNumber' in data) || (data.pdfPageNumber is number && data.pdfPageNumber >= 1 && data.pdfPageNumber <= 1000))
+        && (!('pdfExtractedText' in data) || isValidBoundedString(data.pdfExtractedText, 0, 3500))
+        && (!('recognizedInkText' in data) || isValidBoundedString(data.recognizedInkText, 0, 3500))
+        && (!('audioRecordings' in data) || isValidMapList(data.audioRecordings, 20))
+        && (!('strokeChunkCount' in data) || (data.strokeChunkCount is number && data.strokeChunkCount >= 0 && data.strokeChunkCount <= 40))
+        && (!('totalStrokeCount' in data) || (data.totalStrokeCount is number && data.totalStrokeCount >= 0 && data.totalStrokeCount <= 12500))
+        && (!('pageUpdatedAt' in data) || data.pageUpdatedAt is number)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStrokeChunkDoc(data, userId, courseId, pageId, chunkId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'courseId', 'pageId', 'chunkIndex', 'strokes', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'courseId', 'pageId', 'chunkIndex', 'strokes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id == chunkId
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.courseId)
+        && data.courseId == courseId
+        && isValidId(data.pageId)
+        && data.pageId == pageId
+        && data.chunkIndex is number
+        && data.chunkIndex >= 0
+        && data.chunkIndex < 40
+        && isValidMapList(data.strokes, 300)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEncryptedAgentVault(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'version', 'alg', 'kdf', 'iterations',
+          'saltB64', 'ivB64', 'ciphertextB64', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'version', 'alg', 'kdf', 'iterations',
+          'saltB64', 'ivB64', 'ciphertextB64', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.version == 1
+        && isValidBoundedString(data.alg, 3, 24)
+        && isValidBoundedString(data.kdf, 3, 24)
+        && data.iterations is number
+        && data.iterations >= 100000
+        && data.iterations <= 1000000
+        && isValidBoundedString(data.saltB64, 8, 128)
+        && isValidBoundedString(data.ivB64, 8, 64)
+        && isValidBoundedString(data.ciphertextB64, 16, 200000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function hasValidParentWorkspace(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId))
+        && get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+    }
+
+    function hasValidParentCourse(userId, courseId) {
+      return exists(/databases/$(database)/documents/users/$(userId)/courses/$(courseId))
+        && get(/databases/$(database)/documents/users/$(userId)/courses/$(courseId)).data.ownerId == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserWorkspace(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserWorkspace(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'activeCourseId', 'profile',
+          'documentContent', 'solvedQuestionIds', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /dna/{dnaDocId} {
+        allow get: if isValidId(userId) && isValidId(dnaDocId) && isOwner(userId);
+        allow list: if isVerifiedUser() && request.auth.uid == userId && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(dnaDocId)
+          && isOwner(userId)
+          && isValidHandwritingDna(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasValidParentWorkspace(userId);
+        allow update: if isValidId(userId)
+          && isValidId(dnaDocId)
+          && isOwner(userId)
+          && isValidHandwritingDna(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && hasValidParentWorkspace(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'glyphs', 'pairUnits', 'wordUnits', 'formulaUnits', 'styleDNA', 'spacingMetrics',
+            'overallKnowledge', 'fidelityScore', 'learnedCount', 'totalTrackedCount',
+            'wordCount', 'referencePagesCount', 'taughtReferenceCharsCount', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(dnaDocId) && isOwner(userId);
+      }
+
+      match /courses/{courseId} {
+        allow get: if isValidId(userId) && isValidId(courseId) && isOwner(userId);
+        allow list: if isVerifiedUser() && request.auth.uid == userId && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(courseId)
+          && isOwner(userId)
+          && isValidCourseNotebook(incoming(), userId, courseId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasValidParentWorkspace(userId);
+        allow update: if isValidId(userId)
+          && isValidId(courseId)
+          && isOwner(userId)
+          && isValidCourseNotebook(incoming(), userId, courseId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && hasValidParentWorkspace(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'subtitle', 'code', 'semester', 'spineColor', 'lastOpenedLabel',
+            'noteCount', 'coverType', 'lastLectureTitle', 'progressPct', 'currentPage',
+            'totalPages', 'audioDuration', 'slideTitle', 'slideBullets',
+            'transcriptSnippet', 'handwrittenTitle', 'handwrittenBullets',
+            'featuredFormula', 'afterFormulaBullets', 'hasRefractionSim',
+            'activePageIndex', 'activeNotebookId', 'pages', 'notebooks', 'materials',
+            'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(courseId) && isOwner(userId);
+
+        match /pages/{pageId} {
+          allow get: if isValidId(userId) && isValidId(courseId) && isValidId(pageId) && isOwner(userId);
+          allow list: if isVerifiedUser() && request.auth.uid == userId && resource.data.ownerId == request.auth.uid;
+          allow create: if isValidId(userId)
+            && isValidId(courseId)
+            && isValidId(pageId)
+            && isOwner(userId)
+            && isValidCoursePageDoc(incoming(), userId, courseId, pageId)
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && hasValidParentWorkspace(userId)
+            && hasValidParentCourse(userId, courseId);
+          allow update: if isValidId(userId)
+            && isValidId(courseId)
+            && isValidId(pageId)
+            && isOwner(userId)
+            && isValidCoursePageDoc(incoming(), userId, courseId, pageId)
+            && incoming().ownerId == existing().ownerId
+            && incoming().id == existing().id
+            && incoming().courseId == existing().courseId
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && hasValidParentWorkspace(userId)
+            && hasValidParentCourse(userId, courseId)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'bullets', 'formula', 'afterBullets', 'insertedNotes', 'blocks',
+              'strokes', 'cleanedShapes', 'objects', 'hasSimulation', 'isBlankReady',
+              'paperStyle', 'paperSettings', 'visualTheme', 'visualIntensity',
+              'cornellCue', 'cornellSummary',
+              'pdfBackgroundDataUrl', 'pdfSourceTitle', 'pdfPageNumber', 'pdfExtractedText',
+              'recognizedInkText', 'audioRecordings',
+              'strokeChunkCount', 'totalStrokeCount',
+              'pageUpdatedAt', 'updatedAt'
+            ]);
+          allow delete: if isValidId(userId) && isValidId(courseId) && isValidId(pageId) && isOwner(userId);
+
+          match /strokeChunks/{chunkId} {
+            allow get: if isValidId(userId) && isValidId(courseId) && isValidId(pageId) && isValidId(chunkId) && isOwner(userId);
+            allow list: if isVerifiedUser() && request.auth.uid == userId && resource.data.ownerId == request.auth.uid;
+            allow create: if isValidId(userId)
+              && isValidId(courseId)
+              && isValidId(pageId)
+              && isValidId(chunkId)
+              && isOwner(userId)
+              && isValidStrokeChunkDoc(incoming(), userId, courseId, pageId, chunkId)
+              && incoming().createdAt == request.time
+              && incoming().updatedAt == request.time
+              && hasValidParentWorkspace(userId)
+              && hasValidParentCourse(userId, courseId);
+            allow update: if isValidId(userId)
+              && isValidId(courseId)
+              && isValidId(pageId)
+              && isValidId(chunkId)
+              && isOwner(userId)
+              && isValidStrokeChunkDoc(incoming(), userId, courseId, pageId, chunkId)
+              && incoming().ownerId == existing().ownerId
+              && incoming().id == existing().id
+              && incoming().courseId == existing().courseId
+              && incoming().pageId == existing().pageId
+              && incoming().createdAt == existing().createdAt
+              && incoming().updatedAt == request.time
+              && hasValidParentWorkspace(userId)
+              && hasValidParentCourse(userId, courseId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'chunkIndex', 'strokes', 'updatedAt'
+              ]);
+            allow delete: if isValidId(userId) && isValidId(courseId) && isValidId(pageId) && isValidId(chunkId) && isOwner(userId);
+          }
+        }
+      }
+
+      match /vault/{vaultId} {
+        allow get: if isValidId(userId) && isValidId(vaultId) && isOwner(userId);
+        allow list: if isVerifiedUser() && request.auth.uid == userId && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(vaultId)
+          && isOwner(userId)
+          && isValidEncryptedAgentVault(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasValidParentWorkspace(userId);
+        allow update: if isValidId(userId)
+          && isValidId(vaultId)
+          && isOwner(userId)
+          && isValidEncryptedAgentVault(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && hasValidParentWorkspace(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'version', 'alg', 'kdf', 'iterations',
+            'saltB64', 'ivB64', 'ciphertextB64', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(vaultId) && isOwner(userId);
+      }
+    }
+  }
+}
